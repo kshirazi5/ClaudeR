@@ -6,7 +6,7 @@ This guide provides explicit instructions for installing the ClaudeR package and
 
 The target environment must have:
 1.  R (version 4.0 or later) installed.
-2.  Python (version 3.8 or later) installed and available in the system's PATH.
+2.  `uvx` (recommended; from [Astral's uv toolchain](https://docs.astral.sh/uv/getting-started/installation/)) **or** Python (version 3.10 or later) installed and available in the system's PATH. Python is only required for the legacy `use_uvx = FALSE` install path.
 3.  The `devtools` R package installed. If not present, it can be installed by running `install.packages("devtools")` in R.
 
 ## Installation Steps
@@ -17,7 +17,7 @@ Execute the following commands in an R environment (e.g., via `Rscript -e "..."`
 
 ```R
 if (!require("devtools")) install.packages("devtools")
-devtools::install_github("IMNMV/ClaudeR")
+devtools::install_github("kshirazi5/ClaudeR")
 ```
 
 ### Step 2: Run the Setup Function for Your AI Tool
