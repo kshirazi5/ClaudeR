@@ -6,13 +6,13 @@
   </p>
   <p>
     <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
-    <a href="https://github.com/IMNMV/ClaudeR/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-    <a href="https://github.com/IMNMV/ClaudeR/stargazers"><img src="https://img.shields.io/github/stars/IMNMV/ClaudeR?style=social" alt="GitHub stars"></a>
+    <a href="https://github.com/kshirazi5/ClaudeR/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
+    <a href="https://github.com/kshirazi5/ClaudeR/stargazers"><img src="https://img.shields.io/github/stars/kshirazi5/ClaudeR?style=social" alt="GitHub stars"></a>
     <br/>
-    <a href="https://github.com/IMNMV/ClaudeR/commits/main"><img src="https://img.shields.io/github/last-commit/IMNMV/ClaudeR/main" alt="GitHub last commit"></a>
+    <a href="https://github.com/kshirazi5/ClaudeR/commits/main"><img src="https://img.shields.io/github/last-commit/kshirazi5/ClaudeR/main" alt="GitHub last commit"></a>
     <a href="https://pypi.org/project/clauder-mcp/"><img src="https://img.shields.io/pypi/v/clauder-mcp" alt="PyPI version"></a>
     <img src="https://img.shields.io/badge/R-%3E%3D4.0-blue?logo=r" alt="R version">
-    <a href="https://glama.ai/mcp/servers/IMNMV/ClaudeR"><img src="https://glama.ai/mcp/servers/IMNMV/ClaudeR/badges/score.svg" alt="ClaudeR MCP server"></a>
+    <a href="https://glama.ai/mcp/servers/kshirazi5/ClaudeR"><img src="https://glama.ai/mcp/servers/kshirazi5/ClaudeR/badges/score.svg" alt="ClaudeR MCP server"></a>
   </p>
 </div>
 
@@ -27,12 +27,12 @@ This package, additionally, allows multiple agents to work on one script, or it 
 ```r
 # Install
 if (!require("devtools")) install.packages("devtools")
-devtools::install_github("IMNMV/ClaudeR")
+devtools::install_github("kshirazi5/ClaudeR")
 
-# Set up your AI tool
+# Set up your AI tool — pick ONE based on your client:
 library(ClaudeR)
-install_clauder()          # For Claude Desktop / Cursor
-install_cli(tools = "claude")  # For Claude Code CLI
+install_clauder()              # Claude Desktop or Cursor
+# install_cli(tools = "claude") # Claude Code CLI (or "codex", "qwen", "gemini")
 
 # Start the server in RStudio
 claudeAddin()
@@ -43,30 +43,14 @@ claudeAddin()
 <details>
 <summary><b>Recent Updates</b> (click to expand)</summary>
 
-- **AI-Driven Data Annotation.** Five MCP tools (`load_annotation_data`, `annotate`, `run_annotation_job`, `get_annotation_job_status`, `cancel_annotation_job`) let an agent label a CSV dataset row by row without writing any code. Two modes: interactive (context accumulates across rows) or fully-isolated via `run_annotation_job` (one fresh `claude`, `codex`, `gemini`, or `qwen` subprocess per row, or a local `ollama` HTTP call for free, private, offline labeling). Codex jobs accept a `reasoning_effort` parameter; Ollama jobs accept an `ollama_base_url` parameter. The original file is never modified and sessions resume automatically if interrupted.
+See [CHANGELOG.md](CHANGELOG.md) for the full release history. Recent highlights:
+
+- **AI-Driven Data Annotation.** Five MCP tools (`load_annotation_data`, `annotate`, `run_annotation_job`, `get_annotation_job_status`, `cancel_annotation_job`) let an agent label a CSV dataset row by row without writing any code. Two modes: interactive (context accumulates across rows) or fully-isolated via `run_annotation_job` (one fresh `claude`, `codex`, `gemini`, or `qwen` subprocess per row, or a local `ollama` HTTP call for free, private, offline labeling).
 - **Multi-Agent Coordination Protocol.** Built-in protocol for multiple agents sharing one RStudio session. Agents negotiate through a shared message board in the R environment, agree on a task plan, claim tasks before working, and cross-check each other's output. Load it with `multi_agent_prompt()`.
 - **`verify_references` tool.** Extracts DOIs from a manuscript's bibliography, queries the CrossRef API for each, and returns metadata (title, authors, year, journal) for comparison against manuscript claims. Non-resolving DOIs, metadata mismatches, and references without DOIs are flagged. Works standalone ("check my references") or as Pass 4 of Reviewer Zero.
 - **R Best Practices Protocol.** Built-in statistical analysis protocol covering EDA, assumption checking, model building, diagnostics, multiple-corrections, and reporting. Load it with `r_best_practices_prompt()` or tell the agent to read it.
-- **Reviewer Zero: Automated Academic Audits.** Now a 4-pass protocol for AI-driven manuscript verification. The agent extracts every statistical and methodological claim, verifies its extraction, recomputes values against the author's R code, and checks references via CrossRef. Methodological claims (e.g., "zero variance made testing impossible") are tested directly rather than accepted at face value. Run `reviewer_zero_prompt()` to get the full protocol.
-- **`clean_error_log` tool.** Point the agent at a session log and it will parse every code block, find errors, check whether a fix follows each one, then strip the error blocks and any duplicate code that preceded them. The result is a clean log with only the working code. Accepts an optional `output_path` to write to a separate file instead of overwriting the original.
-- **Persistent server across UI restarts.** Closing the Shiny addin (console stop or Done button) no longer kills the MCP server. Re-running `claudeAddin()` reconnects to the still-running server with the correct port, session name, and execution count. Only clicking "Stop Server" in the UI actually stops the server.
-- **Descriptive log filenames.** Log files now include the session name, port, and timestamp: `clauder_default_8787_20260301_143022.R`. A new log file is created each time you click Start Server. All subsequent code execution appends to that file.
-- **Viewer content capture & `insert_text` tool.** Two new tools: `get_viewer_content` reads HTML from interactive widgets (plotly, DT, leaflet) with pagination so agents can inspect htmlwidget output without blowing up context. `insert_text` inserts text at the cursor position or a specific line/column in the active document. During agent execution, htmlwidgets open in the browser instead of stealing the Shiny addin's viewer pane.
-- **Multi-session routing fix.** Agents now prefer the session named "default" when multiple sessions are active, preventing misrouting caused by non-deterministic discovery order. Once bound, agents stay sticky to their session. Non-default agents should call `connect_session` to target a specific session.
-- **Reproducibility metadata in logs.** When logging is enabled, each new session log starts with a header containing the date, working directory, and full `sessionInfo()` output (R version, platform, attached packages). Anyone who receives the log can see exactly what environment the code ran in.
-- **Export clean script.** Click "Export Clean Script" in the Shiny addin to strip all timestamps, agent labels, and log headers from a session log, producing a runnable `.R` file with just the code. Error blocks are preserved as comments. Also available programmatically via `export_log_as_script()`.
-- **PyPI package (`clauder-mcp`).** The Python MCP bridge is now available as a standalone package on PyPI. Run it with `uvx clauder-mcp` for zero-config setup with no Python path or pip install needed. The installers (`install_cli()` and `install_clauder()`) default to uvx, with a `use_uvx = FALSE` fallback for legacy setups.
-- **`read_file` tool.** Agents can now read any text file from disk (.R, .qmd, .csv, .log, etc.) without it being open in RStudio. Enables session continuity workflows: point an agent at a previous log file and tell it to pick up where the last session left off.
-- **Codex + Qwen Code CLI support.** `install_cli(tools = "codex")` and `install_cli(tools = "qwen")` generate setup commands for OpenAI Codex and the [Qwen Code CLI](https://github.com/QwenLM/qwen-code) (Alibaba's gemini-cli fork). Both join Claude Code and Gemini as supported CLI agents.
-- **Multi-agent orchestration.** Run multiple AI agents on the same R session or spread them across separate RStudio windows. Each agent gets a unique ID on startup. Console output, log files, and execution history are all attributed per agent, so you always know who did what. On its very first tool call, each agent receives a context briefing with its own ID, any other agents active on the session, and the log file path, giving it full awareness of the shared environment without any manual setup. Agents can call `get_session_history` to review what other agents have done, or read the shared log file directly. The Shiny viewer tracks connected agents in real-time.
-- **Session discovery.** Each RStudio session writes a discovery file to `~/.claude_r_sessions/` on startup. AI agents find sessions automatically with no hardcoded ports. Name your sessions (e.g. "analysis", "modeling") and run them on different ports. When multiple sessions exist, agents automatically route to the session named "default". Non-default agents should call `connect_session` to bind to their target session. Single-session setups work with zero config.
-- **Redesigned Shiny viewer.** Cleaner UI with grouped panels for Session, Agents, Logging, and Advanced settings. Shows connected agents and execution count in real-time. Click the `?` button for a built-in guide on multi-session setup and agent identity.
-- **Non-blocking async execution.** `execute_r_async` now runs long-running code in a separate R process via `callr`, keeping the main session fully responsive. Other agents can continue working while a job runs. The agent writes self-contained code (explicitly saving/loading data via `saveRDS`), submits it, and polls with `get_async_result`. No environment copying and no memory doubling, only the data the job needs gets serialized.
-- **Stale plot detection.** Fixed a bug where the last generated plot image would persist and re-appear on every subsequent `execute_r` call, even when no new plot was created.
-- **Reduced plot token usage.** Plot capture now uses smaller dimensions (600x400, dpi 100) to reduce base64 image size and avoid token overflow errors.
-- **MCP tool annotations.** All tools now include `readOnlyHint`, `destructiveHint`, and `idempotentHint` annotations per the current MCP spec.
-- **Hardened string escaping.** `escape_r_string` now handles backticks, carriage returns, tabs, and null bytes. Applied to task tool inputs to prevent injection.
-- **Fixed `install_cli()` command syntax.** Updated to use `--transport stdio` flag and `--` separator for current Claude Code CLI. Now removes stale MCP registrations before adding fresh ones, preventing issues when upgrading R versions.
+- **Reviewer Zero: Automated Academic Audits.** Now a 4-pass protocol for AI-driven manuscript verification. The agent extracts every statistical and methodological claim, verifies its extraction, recomputes values against the author's R code, and checks references via CrossRef. Run `reviewer_zero_prompt()` to get the full protocol.
+- **PyPI package (`clauder-mcp`).** The Python MCP bridge is available as a standalone package on PyPI. Run it with `uvx clauder-mcp` for zero-config setup. The installers default to uvx, with a `use_uvx = FALSE` fallback for legacy setups.
 
 </details>
 
@@ -85,7 +69,7 @@ claudeAddin()
 - [R Best Practices Protocol](#r-best-practices-protocol)
 - [Multi-Agent Coordination Protocol](#multi-agent-coordination-protocol)
 - [CLI Integration](#cli-integration)
-- [Security Restrictions](#security-restrictions)
+- [Security Model](#security-model)
 - [Installation](#installation)
 - [Usage](#usage)
 - [Logging Options](#logging-options)
@@ -250,6 +234,12 @@ Here's the workflow:
 
 This architecture ensures that the AI can only perform approved operations through well-defined interfaces, keeping you in complete control of your R environment.
 
+The Python MCP bridge exists in three forms in this repo, all functionally equivalent:
+
+- **`clauder-mcp` on PyPI** (recommended) — installed and run by `uvx clauder-mcp`. This is what `install_clauder()` and `install_cli()` configure by default.
+- **`clauder-mcp/` source directory** — the source the PyPI package is built from; useful if you want to develop against the bridge locally.
+- **`inst/scripts/persistent_r_mcp.py`** — legacy single-file script used as a fallback when the installers are called with `use_uvx = FALSE`. New users should not need to touch this.
+
 ## CLI Integration
 
 ClaudeR supports command-line interface (CLI) tools: the **Claude Code CLI**, the **OpenAI Codex CLI**, the **Qwen Code CLI**, and the **Google Gemini CLI**. This is ideal for developers who prefer a terminal-based workflow, allowing you to interact with your AI assistant directly from the command line while maintaining a live connection to your RStudio session.
@@ -282,7 +272,7 @@ Run this command in your RStudio console:
 
 ```R
 if (!require("devtools")) install.packages("devtools")
-devtools::install_github("IMNMV/ClaudeR")
+devtools::install_github("kshirazi5/ClaudeR")
 ```
 
 ### Step 2: Run the Correct Installer
@@ -432,4 +422,4 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, how to run the tests, and conventions for issues and pull requests. Bug reports and feature requests can be filed on the [GitHub issue tracker](https://github.com/kshirazi5/ClaudeR/issues).
