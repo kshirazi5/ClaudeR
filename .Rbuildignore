@@ -1,4 +1,12 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
-assets
+^assets$
 ^\.github$
+^CHANGELOG\.md$
+^CONTRIBUTING\.md$
+^Dockerfile$
+^glama\.json$
+^llms-install\.md$
+^clauder-mcp$
+^.*\.tar\.gz$
+^.*\.Rcheck$

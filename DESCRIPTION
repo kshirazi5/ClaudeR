@@ -4,8 +4,12 @@ Version: 0.2.0
 Authors@R: person("Nykko", "Vitali", email = "nykvt@icloud.com", role = c("aut", "cre"))
 Description: Connects RStudio with Claude AI to enable interactive coding sessions.
 License: MIT + file LICENSE
+URL: https://github.com/kshirazi5/ClaudeR
+BugReports: https://github.com/kshirazi5/ClaudeR/issues
 Encoding: UTF-8
 LazyData: true
+Depends:
+    R (>= 4.0)
 Imports:
     base64enc,
     callr,
@@ -18,5 +22,6 @@ Imports:
     shiny
 Suggests:
     devtools,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
 RoxygenNote: 7.3.2
-
